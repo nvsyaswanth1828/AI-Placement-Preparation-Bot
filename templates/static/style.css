@@ -1,0 +1,232 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+.main-container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    padding:20px;
+    border-right:2px solid #1f2937;
+}
+
+.sidebar h2{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.sidebar p{
+    padding:10px;
+    margin:5px 0;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.sidebar p:hover{
+    background:#1f2937;
+}
+
+.sidebar button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.sidebar-btn{
+    margin-top:10px;
+    background:#dc2626 !important;
+}
+
+/* MAIN */
+
+.chat-container{
+    flex:1;
+    padding:20px;
+}
+
+/* HEADER */
+
+.chat-header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.chat-header h1{
+    color:#38bdf8;
+}
+
+.status-badge{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:#16a34a;
+    border-radius:20px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* BUTTONS */
+
+.feature-buttons{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.feature-buttons button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.feature-buttons button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* FORMS */
+
+.score-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.score-box h2{
+    margin-bottom:15px;
+}
+
+.score-box input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+}
+
+.score-box button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#16a34a;
+    color:white;
+    cursor:pointer;
+}
+
+.result-box{
+    margin-top:15px;
+    padding:15px;
+    background:#0f172a;
+    border-radius:10px;
+}
+
+/* CHAT */
+
+.chat-box{
+    background:#1e293b;
+    height:400px;
+    overflow-y:auto;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.user-message{
+    background:#2563eb;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.bot-message{
+    background:#334155;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+/* INPUT */
+
+.input-area{
+    display:flex;
+    gap:10px;
+}
+
+.input-area input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+}
+
+.input-area button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#16a34a;
+    color:white;
+    cursor:pointer;
+}
+
+/* LIGHT MODE */
+
+.light-mode{
+    background:#f8fafc;
+    color:black;
+}
+
+.light-mode .sidebar{
+    background:#e2e8f0;
+}
+
+.light-mode .card,
+.light-mode .score-box,
+.light-mode .chat-box{
+    background:white;
+    color:black;
+}

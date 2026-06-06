@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Placement Preparation Bot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+        }
+        
+        function searchChats() {
+
+            let input =
+                document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let messages =
+                document.querySelectorAll(
+                    ".user-message, .bot-message"
+                );
+
+            messages.forEach(function(msg) {
+
+                if (
+
+                   msg.innerText
+                   .toLowerCase()
+                   .includes(input)
+                ) {
+   
+                   msg.style.display = "block";
+
+                } else {
+
+                    msg.style.display = "none";
+                }
+
+            });
+            
+        }
+        window.onload = function () {
+
+            let chatBox = document.getElementById("chatBox");
+
+            if(chatBox){
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+        }
+
+    </script>
+    
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>🤖 AI Bot</h2>
+
+        <button onclick="toggleTheme()">
+            🌙 / ☀ Theme
+        </button>
+
+        <hr>
+
+        <p>📊 Dashboard</p>
+        <p>💻 Technical Questions</p>
+        <p>🎯 Aptitude Quiz</p>
+        <p>📄 Resume Builder</p>
+        <p>🎤 Interview Prep</p>
+        <p>🏢 Company Questions</p>
+        <p>🚀 Placement Roadmap</p>
+
+        <hr>
+
+        <form method="POST">
+
+            <input
+                type="hidden"
+                name="clear_chat"
+                value="1">
+
+            <button class="sidebar-btn">
+                🗑 Clear Chat
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="chat-container">
+
+        <!-- HEADER -->
+
+        <div class="chat-header">
+
+            <h1>🤖 AI Placement Preparation Bot</h1>
+
+            <p>Your Personal Placement Assistant</p>
+
+            <div class="status-badge">
+                🟢 AI Assistant Online
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>📈 Questions Asked</h3>
+                <p>{{ total_questions }}</p>
+            </div>
+
+            <div class="card">
+                <h3>🎤 Interview</h3>
+                <p>Ready</p>
+            </div>
+
+            <div class="card">
+                <h3>📄 Resume</h3>
+                <p>Generator</p>
+            </div>
+
+            <div class="card">
+                <h3>🚀 Placement</h3>
+                <p>Preparation</p>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI & ML</h3>
+                <p>Learning</p>
+            </div>
+
+            <div class="card">
+                 <h3>☁ Cloud</h3>
+                 <p>AWS / Azure</p>
+            </div>
+
+            <div class="card">
+                 <h3>📄 Resumes</h3>
+                 <p>{{ total_resumes }}</p>
+            </div>
+
+            <div class="card">
+                 <h3>📊 Readiness Tests</h3>
+                 <p>{{ total_readiness_checks }}</p>
+            </div>
+
+
+        </div>
+
+      <!-- QUICK ACTIONS -->
+
+<div class="feature-buttons">
+
+    <form method="POST">
+        <input type="hidden" name="question" value="python">
+        <button type="submit">💻 Python</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="java">
+        <button type="submit">☕ Java</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="dbms">
+        <button type="submit">🗄 DBMS</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="sql">
+        <button type="submit">📊 SQL</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="oops">
+        <button type="submit">📚 OOPS</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="operating system">
+        <button type="submit">💾 OS</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="network">
+        <button type="submit">🌐 Networks</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="quiz">
+        <button type="submit">🎯 Quiz</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="aptitude">
+        <button type="submit">🧠 Aptitude</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="resume">
+        <button type="submit">📄 Resume Tips</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="mock interview">
+        <button type="submit">🎤 Interview</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="company questions">
+        <button type="submit">🏢 Companies</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="roadmap">
+        <button type="submit">🚀 Roadmap</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="coding question">
+        <button type="submit">💻 Coding</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="programs">
+        <button type="submit">🔥 Programs</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="eligibility">
+        <button type="submit">📋 Eligibility</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="data structure">
+        <button type="submit">📚 DSA</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="machine learning">
+        <button type="submit">🤖 ML</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="cloud">
+        <button type="submit">☁ Cloud</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="package">
+        <button type="submit">💰 Packages</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="certification">
+        <button type="submit">📜 Certifications</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="skills">
+        <button type="submit">⭐ Skills</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="interview tips">
+        <button type="submit">🎯 Tips</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="daily challenge">
+        <button type="submit">🔥 Challenge</button>
+    </form>
+    
+    <form method="POST">
+        <input type="hidden" name="question" value="projects">
+        <button type="submit">🚀 Projects</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="mcq quiz">
+        <button type="submit">📝 MCQ Quiz</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="hr questions">
+        <button type="submit">👨‍💼 HR Questions</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="internship">
+        <button type="submit">🎓 Internship</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="certifications">
+        <button type="submit">📜 Certifications</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="html">
+        <button type="submit">🌐 HTML</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="css">
+        <button type="submit">🎨 CSS</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="javascript">
+        <button type="submit">⚡ JavaScript</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="flask">
+        <button type="submit">🐍 Flask</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="github">
+        <button type="submit">🐙 GitHub</button>
+    </form>
+
+    <form method="POST">
+        <input type="hidden" name="question" value="hr questions">
+        <button type="submit">🎤 HR</button>
+    </form>
+
+</div>
+        <!-- PLACEMENT READINESS -->
+
+        <div class="score-box">
+
+            <h2>📊 Placement Readiness Calculator</h2>
+
+            <form method="POST">
+
+                <input
+                    type="number"
+                    name="aptitude"
+                    placeholder="Aptitude Score"
+                    min="0"
+                    max="100"
+                    required>
+
+                <input
+                    type="number"
+                    name="technical"
+                    placeholder="Technical Score"
+                    min="0"
+                    max="100"
+                    required>
+
+                <input
+                    type="number"
+                    name="communication"
+                    placeholder="Communication Score"
+                    min="0"
+                    max="100"
+                    required>
+
+                <button type="submit">
+                    Calculate
+                </button>
+
+            </form>
+
+            {% if readiness %}
+
+            <div class="result-box">
+
+                <h3>{{ readiness }}</h3>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- RESUME GENERATOR -->
+
+        <div class="score-box">
+
+            <h2>📄 Resume Generator</h2>
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter Your Name"
+                    required>
+
+                <input
+                    type="text"
+                    name="skills"
+                    placeholder="Enter Skills"
+                    required>
+
+                <input
+                    type="text"
+                    name="project"
+                    placeholder="Enter Project Name"
+                    required>
+
+                <button type="submit">
+                    Generate Resume
+                </button>
+
+            </form>
+
+            {% if resume %}
+
+            <div class="result-box">
+
+                <pre>{{ resume }}</pre>
+
+                <a href="/download_resume">
+
+                    <button type="button">
+                        ⬇ Download Resume
+                    </button>
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+        
+        <div class="score-box">
+
+            <h2>🔍 Search Previous Chats</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search chats..."
+                onkeyup="searchChats()">
+
+        </div>
+
+
+        <!-- CHAT SECTION -->
+
+        <div class="chat-box" id="chatBox">
+
+            {% if chats %}
+
+                {% for chat in chats %}
+
+                <div class="user-message">
+
+                    <strong>👤 You</strong><br><br>
+
+                    {{ chat.question }}
+
+                </div>
+
+                <div class="bot-message">
+
+                    <strong>🤖 AI Bot</strong><br><br>
+
+                    {{ chat.answer }}
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="bot-message">
+
+                    <strong>🤖 Welcome to AI Placement Preparation Bot</strong>
+
+                    <br><br>
+
+                    Ask me anything about:
+
+                    <br><br>
+
+                    ✅ Python<br>
+                    ✅ Java<br>
+                    ✅ DBMS<br>
+                    ✅ SQL<br>
+                    ✅ OOPS<br>
+                    ✅ Operating System<br>
+                    ✅ Computer Networks<br>
+                    ✅ Aptitude Questions<br>
+                    ✅ Resume Tips<br>
+                    ✅ Mock Interviews<br>
+                    ✅ Placement Roadmap<br>
+                    ✅ Company Questions<br>
+                    ✅ Data Structures (DSA)<br>
+                    ✅ Machine Learning<br>
+                    ✅ Cloud Computing<br>
+                    ✅ Final Year Projects<br>
+                    ✅ Internship Preparation<br>
+                    ✅ HR Interview Questions<br>
+                    ✅ Certifications Guidance<br>
+                    ✅ MCQ Practice Tests<br>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- CHAT INPUT -->
+
+        <form method="POST" class="input-area">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="🔍 Ask about Python, Java, DBMS, SQL, OOPS, Roadmap..."
+                autocomplete="off"
+                required>
+
+            <button type="submit">
+                🚀 Send
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
